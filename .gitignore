@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AGENTS.md
+AGENTS.md
+
+# CLAUDE.md
+CLAUDE.md
+
+# Gemini.md
+Gemini.md
