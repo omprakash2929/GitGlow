@@ -9,6 +9,7 @@ import {
   fetchRepositoryMetadata,
   fetchRepositoryLanguages,
   fetchRepositoryCommits,
+  fetchRepositoryContributors,
 } from './github.service';
 import { calculateLanguageChanges, computeLanguageRanking } from './language.service';
 import {
@@ -39,11 +40,12 @@ export async function analyzeRepository(
 ): Promise<RepositoryAnalysis> {
   const { forceScan = false } = options;
 
-  // 1. Fetch live repository metadata, languages, and commits in parallel
-  const [metadata, currentLanguages, commits] = await Promise.all([
+  // 1. Fetch live repository metadata, languages, commits, and top 15 contributors in parallel
+  const [metadata, currentLanguages, commits, contributors] = await Promise.all([
     fetchRepositoryMetadata(owner, repo),
     fetchRepositoryLanguages(owner, repo),
     fetchRepositoryCommits(owner, repo, 10),
+    fetchRepositoryContributors(owner, repo, 15),
   ]);
 
   const latestCommitSha = commits[0]?.sha;
@@ -158,6 +160,7 @@ export async function analyzeRepository(
 
   return {
     repository: metadata,
+    contributors,
     languages: currentSnapshot.languages,
     languageRanking,
     languageHistory: history,

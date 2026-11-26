@@ -123,8 +123,18 @@ export interface HistoricalDataPoint {
   [language: string]: any; // percentage values per language
 }
 
+export interface RepoContributor {
+  login: string;
+  avatarUrl: string;
+  profileUrl: string;
+  contributions: number;
+  type: string;
+  rank: number;
+}
+
 export interface RepositoryAnalysis {
   repository: RepoMetadata;
+  contributors?: RepoContributor[];
   languages: LanguageData[];
   languageRanking: LanguageRanking;
   languageHistory: HistoricalDataPoint[];

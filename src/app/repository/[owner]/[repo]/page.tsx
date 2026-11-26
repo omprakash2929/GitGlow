@@ -19,6 +19,7 @@ import DependencyDashboard from '@/components/repository/DependencyDashboard';
 import DependencyTable from '@/components/repository/DependencyTable';
 import EvolutionTimeline from '@/components/repository/EvolutionTimeline';
 import TechInsights from '@/components/repository/TechInsights';
+import TopContributors from '@/components/repository/TopContributors';
 
 export default function RepositoryAnalysisPage() {
   const params = useParams();
@@ -184,8 +185,9 @@ export default function RepositoryAnalysisPage() {
         />
 
         {/* Section 1: Repository Overview */}
-        <section aria-label="Repository Overview">
+        <section aria-label="Repository Overview" className="space-y-6">
           <RepoOverview repository={repository} />
+          <TopContributors contributors={data.contributors || []} />
         </section>
 
         {/* Section 2: Language Analytics */}

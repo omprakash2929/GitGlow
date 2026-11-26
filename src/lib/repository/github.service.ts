@@ -1,4 +1,4 @@
-import type { RepoMetadata, LanguageData } from './types';
+import type { RepoMetadata, LanguageData, RepoContributor } from './types';
 import { getLanguageColor } from './lang-colors.ts';
 
 export const GITHUB_API_BASE = 'https://api.github.com';
@@ -248,6 +248,32 @@ export async function fetchRepositoryTree(
       path: item.path,
       type: item.type,
       size: item.size,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Fetches top contributors for a repository.
+ */
+export async function fetchRepositoryContributors(
+  owner: string,
+  repo: string,
+  limit = 15
+): Promise<RepoContributor[]> {
+  try {
+    const data = await fetchGitHubWithAuth<any[]>(
+      `/repos/${owner}/${repo}/contributors?per_page=${limit}`
+    );
+    if (!Array.isArray(data)) return [];
+    return data.slice(0, limit).map((c, idx) => ({
+      login: c.login || 'Anonymous',
+      avatarUrl: c.avatar_url || '',
+      profileUrl: c.html_url || `https://github.com/${c.login}`,
+      contributions: c.contributions ?? 0,
+      type: c.type || 'User',
+      rank: idx + 1,
     }));
   } catch {
     return [];
