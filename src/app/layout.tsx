@@ -1,31 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-});
+import { Navigation } from "@/components/Navigation";
 
 export const metadata: Metadata = {
-  title: "GitHub Profile Analyzer | Deep Insights",
-  description: "Discover rich insights and activity trends for any GitHub developer in seconds. View stats, tech stacks, and repo health.",
+  title: "GitGlow | GitHub Profile & Repository Analytics",
+  description: "Discover rich insights, activity trends, repository health, and deep repository language and dependency evolution.",
   openGraph: {
-    title: "GitHub Profile Analyzer",
-    description: "Discover rich insights and activity trends for any GitHub developer in seconds.",
+    title: "GitGlow | GitHub Profile & Repository Analytics",
+    description: "Discover rich insights, activity trends, and deep repository evolution.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GitHub Profile Analyzer",
-    description: "Discover rich insights and activity trends for any GitHub developer in seconds.",
+    title: "GitGlow | GitHub Profile & Repository Analytics",
+    description: "Discover rich insights, activity trends, and deep repository evolution.",
   }
 };
 
@@ -37,13 +27,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
+      className="h-full antialiased"
+      style={{
+        ["--font-inter" as any]: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        ["--font-outfit" as any]: "Outfit, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      }}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <TooltipProvider>
-            {children}
+            <Navigation />
+            <div className="flex-1 flex flex-col">{children}</div>
           </TooltipProvider>
         </ThemeProvider>
       </body>

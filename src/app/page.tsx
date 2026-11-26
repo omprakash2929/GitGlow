@@ -70,10 +70,14 @@ export default function Home() {
             Discover rich insights, activity trends, and repository health scores for any GitHub developer in seconds. No login required.
           </p>
 
-          <div className="flex justify-center mb-10">
+          <div className="flex flex-wrap justify-center gap-3 mb-10">
             <Link href="/compare" className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-medium rounded-full hover:bg-primary/20 transition-colors">
               <Users className="w-4 h-4" />
-              Compare Two Profiles Instead
+              Compare Two Profiles
+            </Link>
+            <Link href="/repository" className="inline-flex items-center gap-2 px-4 py-2 bg-primary/15 text-primary font-semibold rounded-full hover:bg-primary/25 transition-colors border border-primary/20">
+              <Github className="w-4 h-4" />
+              Repository Analyzer
             </Link>
           </div>
 
@@ -123,7 +127,7 @@ export default function Home() {
             </motion.div>
           )}
 
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+          <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
             <FeatureCard 
               icon={<Activity />}
               title="Activity Heatmap"
@@ -139,6 +143,14 @@ export default function Home() {
                 icon={<Users />}
                 title="Compare Profiles"
                 desc="Put two developers side-by-side to compare stats and tech stacks."
+                isHoverable
+              />
+            </Link>
+            <Link href="/repository" className="block group">
+              <FeatureCard 
+                icon={<Github />}
+                title="Repository Analyzer"
+                desc="Track language evolution over time, dependency deltas, and tech history."
                 isHoverable
               />
             </Link>
